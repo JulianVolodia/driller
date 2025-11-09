@@ -1,0 +1,438 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "last_updated": "2024-01-09",
+    "description": "Database of security research targets across major vendors"
+  },
+  "vendors": {
+    "microsoft": {
+      "name": "Microsoft Corporation",
+      "bug_bounty": "https://msrc.microsoft.com/report",
+      "max_bounty": 250000,
+      "disclosure_policy": "https://www.microsoft.com/en-us/msrc/bounty",
+      "targets": {
+        "windows_system": {
+          "category": "System Binaries",
+          "platform": "Windows",
+          "risk_level": "high",
+          "binaries": [
+            {
+              "path": "C:\\Windows\\System32\\tar.exe",
+              "description": "Archive extraction utility",
+              "input_type": "file",
+              "seed_type": "archive",
+              "typical_bounty": 15000
+            },
+            {
+              "path": "C:\\Windows\\System32\\curl.exe",
+              "description": "HTTP/network client",
+              "input_type": "network",
+              "seed_type": "network",
+              "typical_bounty": 20000
+            },
+            {
+              "path": "C:\\Windows\\System32\\certutil.exe",
+              "description": "Certificate utility",
+              "input_type": "file",
+              "seed_type": "certificate",
+              "typical_bounty": 25000
+            },
+            {
+              "path": "C:\\Windows\\System32\\expand.exe",
+              "description": "CAB file expansion",
+              "input_type": "file",
+              "seed_type": "archive",
+              "typical_bounty": 15000
+            }
+          ]
+        },
+        "edge": {
+          "category": "Browser",
+          "platform": "Windows",
+          "risk_level": "critical",
+          "binaries": [
+            {
+              "path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+              "description": "Edge browser",
+              "input_type": "web",
+              "seed_type": "web",
+              "typical_bounty": 30000,
+              "components": ["JavaScript Engine", "PDF Viewer", "WebRTC", "Media Codecs"]
+            }
+          ]
+        },
+        "office": {
+          "category": "Productivity",
+          "platform": "Windows",
+          "risk_level": "high",
+          "binaries": [
+            {
+              "path": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+              "description": "Microsoft Word",
+              "input_type": "file",
+              "seed_type": "document",
+              "typical_bounty": 15000,
+              "file_formats": ["docx", "doc", "rtf", "odt"]
+            },
+            {
+              "path": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE",
+              "description": "Microsoft Excel",
+              "input_type": "file",
+              "seed_type": "document",
+              "typical_bounty": 15000,
+              "file_formats": ["xlsx", "xls", "csv"]
+            }
+          ]
+        }
+      }
+    },
+    "apple": {
+      "name": "Apple Inc.",
+      "bug_bounty": "https://support.apple.com/en-us/HT201220",
+      "email": "product-security@apple.com",
+      "max_bounty": 2000000,
+      "disclosure_policy": "https://support.apple.com/en-us/HT201220",
+      "targets": {
+        "system_utilities": {
+          "category": "System Binaries",
+          "platform": "macOS",
+          "risk_level": "high",
+          "binaries": [
+            {
+              "path": "/usr/bin/plutil",
+              "description": "Property list utility",
+              "input_type": "file",
+              "seed_type": "plist",
+              "typical_bounty": 25000
+            },
+            {
+              "path": "/usr/bin/tar",
+              "description": "Archive management",
+              "input_type": "file",
+              "seed_type": "archive",
+              "typical_bounty": 20000
+            },
+            {
+              "path": "/usr/bin/unzip",
+              "description": "ZIP extraction",
+              "input_type": "file",
+              "seed_type": "archive",
+              "typical_bounty": 20000
+            },
+            {
+              "path": "/usr/bin/sips",
+              "description": "Image processing",
+              "input_type": "file",
+              "seed_type": "image",
+              "typical_bounty": 30000
+            },
+            {
+              "path": "/usr/bin/textutil",
+              "description": "Document conversion",
+              "input_type": "file",
+              "seed_type": "document",
+              "typical_bounty": 25000
+            },
+            {
+              "path": "/usr/bin/qlmanage",
+              "description": "QuickLook manager",
+              "input_type": "file",
+              "seed_type": "generic",
+              "typical_bounty": 50000,
+              "note": "High value - system-wide preview"
+            }
+          ]
+        },
+        "safari": {
+          "category": "Browser",
+          "platform": "macOS",
+          "risk_level": "critical",
+          "binaries": [
+            {
+              "path": "/Applications/Safari.app/Contents/MacOS/Safari",
+              "description": "Safari browser",
+              "input_type": "web",
+              "seed_type": "web",
+              "typical_bounty": 100000,
+              "components": ["WebKit", "JavaScript Core", "WebRTC", "Media"]
+            }
+          ]
+        },
+        "applications": {
+          "category": "Applications",
+          "platform": "macOS",
+          "risk_level": "medium",
+          "binaries": [
+            {
+              "path": "/Applications/Preview.app/Contents/MacOS/Preview",
+              "description": "PDF and image viewer",
+              "input_type": "file",
+              "seed_type": "image",
+              "typical_bounty": 50000,
+              "file_formats": ["pdf", "png", "jpg", "tiff", "gif"]
+            },
+            {
+              "path": "/Applications/Mail.app/Contents/MacOS/Mail",
+              "description": "Mail client",
+              "input_type": "email",
+              "seed_type": "email",
+              "typical_bounty": 100000
+            }
+          ]
+        }
+      }
+    },
+    "google": {
+      "name": "Google LLC",
+      "bug_bounty": "https://bughunters.google.com",
+      "max_bounty": 133337,
+      "disclosure_policy": "https://bughunters.google.com/about/rules",
+      "targets": {
+        "chrome": {
+          "category": "Browser",
+          "platform": "Cross-Platform",
+          "risk_level": "critical",
+          "binaries": [
+            {
+              "path_windows": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+              "path_macos": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+              "path_linux": "/usr/bin/google-chrome",
+              "description": "Chrome browser",
+              "input_type": "web",
+              "seed_type": "web",
+              "typical_bounty": 30000,
+              "components": ["V8", "PDFium", "Blink", "WebRTC", "Media Codecs"],
+              "high_value_components": [
+                {
+                  "name": "PDFium",
+                  "description": "PDF renderer",
+                  "typical_bounty": 15000,
+                  "seed_type": "pdf"
+                },
+                {
+                  "name": "V8",
+                  "description": "JavaScript engine",
+                  "typical_bounty": 30000,
+                  "seed_type": "javascript"
+                },
+                {
+                  "name": "WebRTC",
+                  "description": "Real-time communication",
+                  "typical_bounty": 20000,
+                  "seed_type": "network"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "mozilla": {
+      "name": "Mozilla Corporation",
+      "bug_bounty": "https://www.mozilla.org/en-US/security/bug-bounty/",
+      "max_bounty": 10000,
+      "disclosure_policy": "https://www.mozilla.org/en-US/about/governance/policies/security-group/bugs/",
+      "targets": {
+        "firefox": {
+          "category": "Browser",
+          "platform": "Cross-Platform",
+          "risk_level": "critical",
+          "binaries": [
+            {
+              "path_windows": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",
+              "path_macos": "/Applications/Firefox.app/Contents/MacOS/firefox",
+              "path_linux": "/usr/bin/firefox",
+              "description": "Firefox browser",
+              "input_type": "web",
+              "seed_type": "web",
+              "typical_bounty": 5000,
+              "components": ["SpiderMonkey", "Gecko", "Media Stack"]
+            }
+          ]
+        }
+      }
+    },
+    "adobe": {
+      "name": "Adobe Inc.",
+      "bug_bounty": "https://hackerone.com/adobe",
+      "email": "psirt@adobe.com",
+      "max_bounty": 10000,
+      "disclosure_policy": "https://helpx.adobe.com/security/alertus.html",
+      "targets": {
+        "reader": {
+          "category": "Document Viewer",
+          "platform": "Cross-Platform",
+          "risk_level": "high",
+          "binaries": [
+            {
+              "path_windows": "C:\\Program Files (x86)\\Adobe\\Acrobat Reader DC\\Reader\\AcroRd32.exe",
+              "path_macos": "/Applications/Adobe Acrobat Reader DC.app/Contents/MacOS/AdobeReader",
+              "description": "PDF reader",
+              "input_type": "file",
+              "seed_type": "pdf",
+              "typical_bounty": 5000
+            }
+          ]
+        }
+      }
+    },
+    "third_party": {
+      "name": "Third-Party Open Source",
+      "note": "Report via GitHub issues, CVE, or project-specific channels",
+      "targets": {
+        "compression": {
+          "category": "Compression Tools",
+          "platform": "Cross-Platform",
+          "risk_level": "medium",
+          "tools": [
+            {
+              "name": "7-Zip",
+              "website": "https://www.7-zip.org/",
+              "path_windows": "C:\\Program Files\\7-Zip\\7z.exe",
+              "seed_type": "archive",
+              "formats": ["7z", "zip", "tar", "rar", "gzip"]
+            },
+            {
+              "name": "WinRAR",
+              "website": "https://www.rarlab.com/",
+              "path_windows": "C:\\Program Files\\WinRAR\\WinRAR.exe",
+              "seed_type": "archive",
+              "formats": ["rar", "zip", "7z"]
+            }
+          ]
+        },
+        "media": {
+          "category": "Media Players",
+          "platform": "Cross-Platform",
+          "risk_level": "high",
+          "tools": [
+            {
+              "name": "VLC",
+              "website": "https://www.videolan.org/",
+              "bug_bounty": "https://hackerone.com/videolan",
+              "path_windows": "C:\\Program Files\\VideoLAN\\VLC\\vlc.exe",
+              "path_macos": "/Applications/VLC.app/Contents/MacOS/VLC",
+              "path_linux": "/usr/bin/vlc",
+              "seed_type": "media",
+              "formats": ["mp4", "mkv", "avi", "mov", "mp3", "flac"]
+            },
+            {
+              "name": "FFmpeg",
+              "website": "https://ffmpeg.org/",
+              "path_linux": "/usr/bin/ffmpeg",
+              "seed_type": "media",
+              "formats": ["all media formats"]
+            }
+          ]
+        },
+        "development": {
+          "category": "Development Tools",
+          "platform": "Cross-Platform",
+          "risk_level": "medium",
+          "tools": [
+            {
+              "name": "Node.js",
+              "website": "https://nodejs.org/",
+              "bug_bounty": "https://hackerone.com/nodejs",
+              "seed_type": "javascript"
+            },
+            {
+              "name": "Git",
+              "website": "https://git-scm.com/",
+              "path_windows": "C:\\Program Files\\Git\\bin\\git.exe",
+              "path_macos": "/usr/bin/git",
+              "path_linux": "/usr/bin/git",
+              "seed_type": "git"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "seed_types": {
+    "archive": {
+      "description": "Archive file formats",
+      "examples": ["tar", "zip", "7z", "rar", "gzip"],
+      "seed_generation": "Create valid archives with edge cases"
+    },
+    "image": {
+      "description": "Image file formats",
+      "examples": ["png", "jpg", "gif", "bmp", "tiff", "webp"],
+      "seed_generation": "Valid images with malformed headers/chunks"
+    },
+    "document": {
+      "description": "Document formats",
+      "examples": ["pdf", "docx", "xlsx", "odt", "rtf"],
+      "seed_generation": "Valid documents with edge cases"
+    },
+    "media": {
+      "description": "Audio/video formats",
+      "examples": ["mp4", "mkv", "avi", "mp3", "flac", "wav"],
+      "seed_generation": "Valid media with malformed containers/codecs"
+    },
+    "network": {
+      "description": "Network protocols",
+      "examples": ["http", "smtp", "ftp", "websocket"],
+      "seed_generation": "Protocol-compliant packets with edge cases"
+    },
+    "web": {
+      "description": "Web content",
+      "examples": ["html", "css", "javascript", "svg"],
+      "seed_generation": "Valid web content with edge cases"
+    },
+    "plist": {
+      "description": "Property list (Apple)",
+      "examples": ["plist (XML)", "plist (Binary)"],
+      "seed_generation": "Valid plists with deep nesting/large values"
+    }
+  },
+  "priority_targets": [
+    {
+      "vendor": "apple",
+      "target": "/usr/bin/qlmanage",
+      "reason": "System-wide attack surface, high bounty",
+      "difficulty": "medium"
+    },
+    {
+      "vendor": "microsoft",
+      "target": "C:\\Windows\\System32\\curl.exe",
+      "reason": "Network-facing, high bounty potential",
+      "difficulty": "hard"
+    },
+    {
+      "vendor": "google",
+      "target": "Chrome PDFium",
+      "reason": "Large attack surface, proven track record",
+      "difficulty": "hard"
+    },
+    {
+      "vendor": "apple",
+      "target": "/Applications/Preview.app",
+      "reason": "Common use, multiple formats",
+      "difficulty": "medium"
+    },
+    {
+      "vendor": "third_party",
+      "target": "7-Zip",
+      "reason": "Complex parsers, good for learning",
+      "difficulty": "easy"
+    }
+  ],
+  "beginner_targets": [
+    {
+      "name": "7-Zip",
+      "reason": "Open source, well-documented, active development",
+      "seed_type": "archive"
+    },
+    {
+      "name": "ImageMagick",
+      "reason": "Many parsers, history of vulnerabilities",
+      "seed_type": "image"
+    },
+    {
+      "name": "FFmpeg",
+      "reason": "Complex media parsing, large codebase",
+      "seed_type": "media"
+    }
+  ]
+}
